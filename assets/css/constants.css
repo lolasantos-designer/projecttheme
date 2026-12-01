@@ -6,16 +6,17 @@
 :root {
   --theme-color-primary: #000000;
     --theme-color-secondary: #ffffff;
-    --theme-color-one: #f04594;
+    --theme-color-one: #F22786;
   --theme-color-two: #467AF2;
     --theme-color-three: #F2E41D;
   --theme-transition: all 0.3s ease-in-out;
   --theme-font-header: "Old book", serif;
      --theme-font-body: "Helvetica", sans-serif;
 
-/* Hero gradient */
---theme-hero-1: #F22786;
---theme-hero-2: #FB923C;
---theme-hero-3: #F2E41D;
+/* Hero gradient (valores de Figma) */
+--theme-hero-blue:   #467AF2;
+--theme-hero-pink:   #F22786;
+--theme-hero-yellow: #F2E41D;
+--theme-hero-text:   #000000;
 
 }

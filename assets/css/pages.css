@@ -4,134 +4,156 @@
  * Add page-specific theme styles here.
  */
 
-/* ---------- HERO GRADIENT ---------- */
-.hero-gradient {
+/* ==========================================================
+   HERO GRADIENT
+   ========================================================== */
+.bn-hero {
+  --hero-pad-x: clamp(24px, 8.7vw, 160px);
   position: relative;
-  width: 100%;
-  height: 962px;
-  max-height: 100vh;
-  overflow: hidden;
   isolation: isolate;
-  background: #f22786;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(560px, calc(100svh - var(--header-h, 58px)), 960px);
+  padding: clamp(40px, 6.3vw, 90px) var(--hero-pad-x) clamp(64px, 11.8vw, 170px);
+  background: var(--theme-hero-pink);
+  color: var(--theme-hero-text);
 }
 
-/* Gradiente animado: rosa → amarillo → azul */
-.hero-gradient__bg {
+.bn-hero__bg {
   position: absolute;
-  inset: -20%;
-  z-index: 0;
-  background:
-    radial-gradient(60% 60% at 50% 45%, #f2e41d 0%, rgba(242, 228, 29, 0) 70%),
-    radial-gradient(70% 70% at 18% 78%, #467af2 0%, rgba(70, 122, 242, 0) 65%),
-    radial-gradient(80% 80% at 82% 22%, #f22786 0%, rgba(242, 39, 134, 0) 70%),
-    #f22786;
-  filter: blur(40px);
-  animation: hero-flow 18s ease-in-out infinite alternate;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.bn-hero__blob {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c), transparent);
+  opacity: var(--o, 1);
+  filter: blur(5px);
+  animation: var(--anim) var(--dur) ease-in-out infinite;
   will-change: transform;
 }
 
-@keyframes hero-flow {
-  0%   { transform: translate3d(-3%, 2%, 0) scale(1.05) rotate(0deg); }
-  50%  { transform: translate3d(3%, -3%, 0) scale(1.12) rotate(2deg); }
-  100% { transform: translate3d(-2%, 3%, 0) scale(1.06) rotate(-2deg); }
+.bn-hero__blob--yellow-soft { --x: 5%;  --y: 5%;   --size: 50vmax; --c: var(--theme-hero-yellow); --o: .6;  --anim: bn-flow-a; --dur: 24s; }
+.bn-hero__blob--yellow      { --x: 50%; --y: 105%; --size: 85vmax; --c: var(--theme-hero-yellow);           --anim: bn-flow-b; --dur: 30s; }
+.bn-hero__blob--blue        { --x: 70%; --y: 8%;   --size: 80vmax; --c: var(--theme-hero-blue);             --anim: bn-flow-c; --dur: 22s; }
+.bn-hero__blob--pink        { --x: 30%; --y: 55%;  --size: 65vmax; --c: var(--theme-hero-pink);  --o: .9;  --anim: bn-flow-d; --dur: 27s; }
+
+/* Cada mancha recorre su propio camino y vuelve al inicio: el loop no se nota */
+@keyframes bn-flow-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%      { transform: translate(28vw, 12vh) scale(1.2); }
+  50%      { transform: translate(12vw, 34vh) scale(.95); }
+  75%      { transform: translate(-6vw, 14vh) scale(1.1); }
+}
+@keyframes bn-flow-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%      { transform: translate(-26vw, -12vh) scale(1.1); }
+  50%      { transform: translate(8vw, -28vh) scale(1.25); }
+  75%      { transform: translate(28vw, -8vh) scale(.95); }
+}
+@keyframes bn-flow-c {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%      { transform: translate(-28vw, 16vh) scale(1.15); }
+  50%      { transform: translate(-12vw, 38vh) scale(.9); }
+  75%      { transform: translate(14vw, 14vh) scale(1.2); }
+}
+@keyframes bn-flow-d {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%      { transform: translate(24vw, -20vh) scale(1.2); }
+  50%      { transform: translate(38vw, 8vh) scale(1); }
+  75%      { transform: translate(10vw, 24vh) scale(1.15); }
 }
 
-/* Textura de grano en multiply, se mueve con el gradiente */
-.hero-gradient__grain {
+.bn-hero__grain {
   position: absolute;
-  inset: -20%;
-  z-index: 1;
+  inset: 0;
+  opacity: .35;
+  mix-blend-mode: overlay;
   pointer-events: none;
-  opacity: 0.55;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
-  animation: hero-flow 18s ease-in-out infinite alternate;
+  background-size: 200px 200px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-
-/* ---------- TEXTOS SUPERIORES ---------- */
-.hero-gradient__top {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  padding: 96px 125px 0;
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 18px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #e01b1b;
-}
-
-/* ---------- BLOQUE INFERIOR ---------- */
-.hero-gradient__bottom {
-  position: absolute;
-  z-index: 2;
-  left: 125px;
-  right: 125px;
-  bottom: 110px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 40px;
-}
-
-.hero-gradient__title-wrap {
-  position: relative;
-  display: inline-block;
-}
-
-.hero-gradient__logo {
-  display: block;
-  width: 604px;
-  height: auto;
-}
-
-.hero-gradient__badge {
-  position: absolute;
-  right: -40px;
-  bottom: -60px;
-  width: 192px;
-  height: auto;
-  transform: rotate(-6deg);
-}
-
-.hero-gradient__list {
+.bn-hero__top,
+.bn-hero__list {
   list-style: none;
   margin: 0;
   padding: 0;
-  text-align: right;
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 24px;
-  line-height: 1.35;
-  color: #e01b1b;
+  text-transform: uppercase;
 }
 
-/* ---------- RESPONSIVE ---------- */
-@media (max-width: 1024px) {
-  .hero-gradient { height: 720px; }
-  .hero-gradient__top { padding: 64px 48px 0; font-size: 14px; }
-  .hero-gradient__bottom { left: 48px; right: 48px; bottom: 80px; }
-  .hero-gradient__logo { width: 380px; }
-  .hero-gradient__badge { width: 130px; right: -20px; bottom: -44px; }
-  .hero-gradient__list { font-size: 18px; }
+.bn-hero__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  font-size: clamp(11px, 1.4vw, 20px);
 }
 
-@media (max-width: 640px) {
-  .hero-gradient { height: 560px; }
-  .hero-gradient__top { padding: 40px 24px 0; font-size: 11px; gap: 12px; }
-  .hero-gradient__bottom {
-    left: 24px; right: 24px; bottom: 40px;
-    flex-direction: column; align-items: flex-start; gap: 24px;
-  }
-  .hero-gradient__logo { width: 260px; }
-  .hero-gradient__badge { width: 96px; right: -8px; bottom: -36px; }
-  .hero-gradient__list { text-align: left; font-size: 16px; }
+.bn-hero__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2.5rem;
+}
+
+.bn-hero__brand {
+  position: relative;
+  width: clamp(260px, 42vw, 604px);
+}
+.bn-hero__title { margin: 0; line-height: 0; }
+.bn-hero__wordmark { display: block; width: 100%; height: auto; }
+
+.bn-hero__badge {
+  position: absolute;
+  right: -7%;
+  bottom: -27%;
+  width: 29%;
+  height: auto;
+  pointer-events: none;
+}
+
+.bn-hero__list {
+  font-size: clamp(16px, 2vw, 28px);
+  line-height: 1.7;
+  margin-right: calc(var(--hero-pad-x) * -0.33);
+}
+
+@media (max-width: 767px) {
+  .bn-hero__top    { flex-direction: column; gap: .35rem; }
+  .bn-hero__bottom { flex-direction: column; gap: 2.5rem; }
+  .bn-hero__list   { margin-right: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-gradient__bg,
-  .hero-gradient__grain { animation: none; }
+  .bn-hero__blob { animation: none; }
 }
 
+/* Gradiente fluido (canvas WebGL) */
+.bn-hero__canvas {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bn-hero.is-webgl .bn-hero__canvas { display: block; }
+.bn-hero.is-webgl .bn-hero__blob   { display: none; }   /* ya no hacen falta */
+
+.bn-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(10px);
+  transform: scale(1.08);   /* evita bordes claros por el desenfoque */
+}

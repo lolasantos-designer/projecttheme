@@ -19,7 +19,11 @@ while (have_rows('page_modules')) : the_row();
     'id'         => get_sub_field('id-anchor') ?: '',
     'show_on'    => get_sub_field('show-on') ?: 'everywhere',
   ];
-
+  // El hero va a ancho completo, sin contenedor ni padding
+  if (get_row_layout() === 'hero_gradient') {
+    $opts['container'] = 'none';
+    $opts['padding_y'] = 'py-0';
+  }
   // Öffne Section-Hülle nur, wenn Helper existieren – sonst simple Wrapper
   if (function_exists('section_open')) {
     section_open($opts);
