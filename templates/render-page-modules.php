@@ -97,6 +97,9 @@ while (have_rows('page_modules')) : the_row();
      case 'species':
       get_template_part('template-parts/flex/layout', 'species'); break;
 
+     case 'swatch_strip':
+      get_template_part('template-parts/flex/layout', 'swatch-strip'); break;
+
   }
   
 
@@ -109,7 +112,7 @@ while (have_rows('page_modules')) : the_row();
   }
 
     // Hero y Tile Mosaic van a ancho completo, sin contenedor ni padding
-  if (in_array(get_row_layout(), ['hero_gradient', 'tile_mosaic', 'species'], true)) {
+  if (in_array(get_row_layout(), ['hero_gradient', 'tile_mosaic', 'species', 'swatch_strip'], true)) {
     $opts['container'] = 'none';
     $opts['padding_y'] = 'py-0';
   }
