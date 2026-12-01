@@ -157,3 +157,184 @@
   filter: blur(10px);
   transform: scale(1.08);   /* evita bordes claros por el desenfoque */
 }
+
+/* ==========================================================
+   QUOTE BOX
+   ========================================================== */
+.bn-quote {
+  text-align: center;
+  padding-block: clamp(24px, 4.8vw, 70px);
+}
+
+.bn-quote__icon {
+  display: block;
+  width: clamp(90px, 10vw, 143px);
+  height: auto;
+  margin: 0 auto clamp(12px, 1.5vw, 21px);
+}
+
+/* Borde con degradé azul → rosa y esquinas redondeadas */
+/* ==========================================================
+   QUOTE BOX
+   ========================================================== */
+.bn-quote {
+  text-align: center;
+  padding-block: clamp(24px, 4.8vw, 70px);
+}
+
+.bn-quote__icon {
+  display: block;
+  width: clamp(70px, 6.7vw, 97px);
+  height: auto;
+  margin: 0 auto clamp(12px, 1.7vw, 25px);
+}
+
+/* Borde con degradé azul → rosa y esquinas redondeadas */
+.bn-quote__box {
+  width: min(100%, 880px);
+  margin-inline: auto;
+  border: 2px solid transparent;
+  border-radius: clamp(10px, 1vw, 14px);
+  background:
+    linear-gradient(#fdfdfd, #fdfdfd) padding-box,
+    linear-gradient(90deg, var(--theme-hero-blue), var(--theme-hero-pink)) border-box;
+  padding: clamp(20px, 2.4vw, 34px) clamp(16px, 2.8vw, 40px);
+}
+
+.bn-quote__text {
+  margin: 0;
+  font-size: clamp(16px, 1.667vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #1a1a1a;
+}
+
+.bn-quote__sign {
+  margin: clamp(16px, 2.2vw, 32px) 0 0;
+  font-family: var(--font-serif, Georgia, "Times New Roman", serif);
+  font-style: italic;
+  font-size: clamp(18px, 1.67vw, 24px);
+}
+
+/* Textos en Helvetica, como en Figma */
+.bn-hero__top,
+.bn-hero__list,
+.bn-quote__text {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ==========================================================
+   TILE MOSAIC (carrusel infinito)
+   ========================================================== */
+.bn-mosaic {
+  --tile-n: 18.2;
+  --gap-n: 1.55;
+  --tile-w: calc(var(--tile-n) * 1vw);
+  --gap: calc(var(--gap-n) * 1vw);
+  --offset: calc(var(--tile-w) * 0.25);
+
+  --col-time: 8s;                  /* segundos por columna (más alto = más lento) */
+  --dur: calc(var(--cols, 5) * var(--col-time));
+
+  --fade: 5%;                      /* fade de los bordes izquierdo y derecho */
+  --fade-time: 0.9s;               /* duración del fade de cada columna */
+  --fade-step: 0.14s;              /* retraso entre una columna y la siguiente */
+
+  --hover-scale: 1.06;             /* zoom al pasar el mouse */
+
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  padding-block: 3vw;
+}
+
+.bn-mosaic__inner {
+  padding-bottom: var(--offset);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+}
+
+/* Un solo loop continuo, sin intro y sin pausa al hover */
+.bn-mosaic__track {
+  display: flex;
+  width: max-content;
+  animation: bn-mosaic-loop var(--dur) linear infinite;
+  will-change: transform;
+}
+.bn-mosaic.is-armed .bn-mosaic__track { animation-play-state: paused; }
+.bn-mosaic.is-visible .bn-mosaic__track { animation-play-state: running; }
+
+@keyframes bn-mosaic-loop {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.bn-mosaic__group {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-columns: var(--tile-w);
+  gap: var(--gap);
+  padding-right: var(--gap);
+}
+
+.bn-mosaic__item {
+  position: relative;
+  aspect-ratio: 1.31;
+  border-radius: calc(var(--tile-w) * 0.045);
+  overflow: hidden;
+  transition: scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bn-mosaic__item:hover {
+  scale: var(--hover-scale);
+  z-index: 2;
+}
+
+.bn-mosaic__item:nth-child(6n + 4),
+.bn-mosaic__item:nth-child(6n + 5),
+.bn-mosaic__item:nth-child(6n + 6) {
+  transform: translateY(var(--offset));
+}
+
+/* Fade de entrada: fuera de pantalla están ocultos; al entrar aparecen columna por columna */
+.bn-mosaic.is-armed .bn-mosaic__item { opacity: 0; }
+.bn-mosaic.is-armed.is-visible .bn-mosaic__item {
+  animation: bn-mosaic-fade var(--fade-time) ease-out both;
+  animation-delay: calc(var(--c, 0) * var(--fade-step));
+}
+@keyframes bn-mosaic-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.bn-mosaic__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bn-mosaic__hex {
+  position: absolute;
+  left: calc(var(--tile-w) * 0.06);
+  bottom: calc(var(--tile-w) * 0.06);
+  font-family: var(--theme-font-body);
+  font-size: max(10px, calc(var(--tile-w) * 0.06));
+  color: rgba(255, 255, 255, 0.8);
+}
+.bn-mosaic__item.is-light .bn-mosaic__hex { color: rgba(0, 0, 0, 0.85); }
+
+@media (max-width: 767px) {
+  .bn-mosaic { --tile-n: 42; --gap-n: 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-mosaic__track { animation: none; }
+  .bn-mosaic.is-armed .bn-mosaic__item { opacity: 1; animation: none; }
+  .bn-mosaic__item { transition: none; }
+}
+/* Más aire arriba y abajo para que no se corten las fotos */
+.bn-mosaic__inner {
+  padding-top: calc(var(--tile-w) * 0.08);
+  padding-bottom: calc(var(--offset) + var(--tile-w) * 0.08);
+}

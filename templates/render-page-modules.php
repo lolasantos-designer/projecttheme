@@ -85,10 +85,17 @@ while (have_rows('page_modules')) : the_row();
        case 'project_highlight':
       get_template_part('template-parts/flex/layout', 'project-highlight'); break;
       
-      case 'hero_gradient':
+            case 'hero_gradient':
     get_template_part('template-parts/flex/layout', 'hero-gradient'); break;
-  
+
+    case 'quote_box':
+      get_template_part('template-parts/flex/layout', 'quote-box'); break;
+
+    case 'tile_mosaic':
+      get_template_part('template-parts/flex/layout', 'tile-mosaic'); break;
+
   }
+  
 
   
   if (function_exists('section_close')) {
@@ -98,4 +105,9 @@ while (have_rows('page_modules')) : the_row();
     echo '</section>';
   }
 
+    // Hero y Tile Mosaic van a ancho completo, sin contenedor ni padding
+  if (in_array(get_row_layout(), ['hero_gradient', 'tile_mosaic'], true)) {
+    $opts['container'] = 'none';
+    $opts['padding_y'] = 'py-0';
+  }
 endwhile;
