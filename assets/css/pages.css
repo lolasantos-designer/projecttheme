@@ -1,0 +1,137 @@
+/*
+ * Pages
+ *
+ * Add page-specific theme styles here.
+ */
+
+/* ---------- HERO GRADIENT ---------- */
+.hero-gradient {
+  position: relative;
+  width: 100%;
+  height: 962px;
+  max-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f22786;
+}
+
+/* Gradiente animado: rosa → amarillo → azul */
+.hero-gradient__bg {
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  background:
+    radial-gradient(60% 60% at 50% 45%, #f2e41d 0%, rgba(242, 228, 29, 0) 70%),
+    radial-gradient(70% 70% at 18% 78%, #467af2 0%, rgba(70, 122, 242, 0) 65%),
+    radial-gradient(80% 80% at 82% 22%, #f22786 0%, rgba(242, 39, 134, 0) 70%),
+    #f22786;
+  filter: blur(40px);
+  animation: hero-flow 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes hero-flow {
+  0%   { transform: translate3d(-3%, 2%, 0) scale(1.05) rotate(0deg); }
+  50%  { transform: translate3d(3%, -3%, 0) scale(1.12) rotate(2deg); }
+  100% { transform: translate3d(-2%, 3%, 0) scale(1.06) rotate(-2deg); }
+}
+
+/* Textura de grano en multiply, se mueve con el gradiente */
+.hero-gradient__grain {
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  animation: hero-flow 18s ease-in-out infinite alternate;
+}
+
+
+/* ---------- TEXTOS SUPERIORES ---------- */
+.hero-gradient__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  padding: 96px 125px 0;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #e01b1b;
+}
+
+/* ---------- BLOQUE INFERIOR ---------- */
+.hero-gradient__bottom {
+  position: absolute;
+  z-index: 2;
+  left: 125px;
+  right: 125px;
+  bottom: 110px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-gradient__title-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-gradient__logo {
+  display: block;
+  width: 604px;
+  height: auto;
+}
+
+.hero-gradient__badge {
+  position: absolute;
+  right: -40px;
+  bottom: -60px;
+  width: 192px;
+  height: auto;
+  transform: rotate(-6deg);
+}
+
+.hero-gradient__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1.35;
+  color: #e01b1b;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1024px) {
+  .hero-gradient { height: 720px; }
+  .hero-gradient__top { padding: 64px 48px 0; font-size: 14px; }
+  .hero-gradient__bottom { left: 48px; right: 48px; bottom: 80px; }
+  .hero-gradient__logo { width: 380px; }
+  .hero-gradient__badge { width: 130px; right: -20px; bottom: -44px; }
+  .hero-gradient__list { font-size: 18px; }
+}
+
+@media (max-width: 640px) {
+  .hero-gradient { height: 560px; }
+  .hero-gradient__top { padding: 40px 24px 0; font-size: 11px; gap: 12px; }
+  .hero-gradient__bottom {
+    left: 24px; right: 24px; bottom: 40px;
+    flex-direction: column; align-items: flex-start; gap: 24px;
+  }
+  .hero-gradient__logo { width: 260px; }
+  .hero-gradient__badge { width: 96px; right: -8px; bottom: -36px; }
+  .hero-gradient__list { text-align: left; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gradient__bg,
+  .hero-gradient__grain { animation: none; }
+}
+
