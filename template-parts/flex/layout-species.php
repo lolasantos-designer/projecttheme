@@ -12,6 +12,24 @@ if (!$items) { return; }
          alt="TinyEdition">
   </div>
 
+    <script>
+    (function () {
+      var el = document.currentScript.closest('.bn-species');
+      if (!el || !('IntersectionObserver' in window)) return;
+      el.classList.add('is-armed');
+
+      // Entra en pantalla: arranca el fade. Sale: se reinicia.
+      new IntersectionObserver(function (entries) {
+        var e = entries[0];
+        if (e.isIntersecting && e.intersectionRatio >= 0.2) {
+          el.classList.add('is-visible');
+        } else if (!e.isIntersecting) {
+          el.classList.remove('is-visible');
+        }
+      }, { threshold: [0, 0.2] }).observe(el);
+    })();
+  </script>
+
   <div class="bn-species__grid">
     <?php foreach ($items as $item) :
       $img_id = $item['species_image'] ?? 0;

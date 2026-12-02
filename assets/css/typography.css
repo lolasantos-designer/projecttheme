@@ -19,26 +19,27 @@ header main {
 
 @font-face {
   font-family: "Helvetica";
-  src: url("/Users/lolasantos/Desktop/Fonts/helvetica-255/Helvetica.ttf") format("ttf");
-  font-weight: 500;
-  font-style: normal
-}
-
-@font-face {
-  font-family: "Helvetica";
-  src: url("/Users/lolasantos/Desktop/Fonts/helvetica-255/Helvetica-Oblique.ttf") format("ttf");
-  font-weight: 500;
-  font-style: oblique
-}
-
-@font-face {
-  font-family: "Helvetica";
-  src: url("/Users/lolasantos/Desktop/Fonts/helvetica-255/helvetica-light-587ebe5a59211.ttf") format("ttf");
+  src: url("../fonts/Helvetica-Light.ttf") format("truetype");
   font-weight: 300;
-  font-style: normal
+  font-style: normal;
+  font-display: swap;
 }
 
+@font-face {
+  font-family: "Helvetica";
+  src: url("../fonts/Helvetica.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
+@font-face {
+  font-family: "Helvetica";
+  src: url("../fonts/Helvetica-Oblique.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
 
 a,
 a:hover,

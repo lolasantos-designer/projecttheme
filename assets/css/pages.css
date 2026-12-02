@@ -612,3 +612,334 @@ section:has(.bn-strip)::before {
 .bn-strip {
   padding-bottom: 5vw;
 }
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+.bn-footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4vw;
+  min-height: 22vw;
+  padding: 4.8vw 2.3vw 4vw 3.6vw;
+  background: #000;
+  color: #fff;
+}
+
+/* Izquierda: wordmark arriba, links abajo */
+.bn-footer__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4vw;
+}
+.bn-footer__logo { display: block; width: 19.2vw; }
+.bn-footer__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: invert(1);                   /* el logo es negro: lo pasa a blanco */
+}
+
+.bn-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8vw 3.5vw;
+  margin-bottom: 2.3vw;
+}
+.bn-footer__nav a {
+  font-family: var(--theme-font-body);
+  font-size: clamp(11px, 1vw, 15px);
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+.bn-footer__nav a:hover { opacity: 0.55; }
+
+/* Derecha: email y créditos, alineados abajo a la derecha */
+.bn-footer__right {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  text-align: right;
+}
+.bn-footer__mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--theme-font-body);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(11px, 1.05vw, 15px);
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+.bn-footer__mail:hover { opacity: 0.55; }
+
+.bn-footer__credits {
+  margin: 3vw 0 0;
+  font-family: var(--theme-font-body);
+  font-weight: 300;
+  font-size: clamp(11px, 1vw, 14px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 767px) {
+  .bn-footer {
+    grid-template-columns: 1fr;
+    padding: 12vw 6vw 8vw;
+    gap: 10vw;
+  }
+  .bn-footer__logo { width: 55vw; }
+  .bn-footer__nav { flex-direction: column; gap: 3vw; margin-bottom: 0; }
+  .bn-footer__nav a { font-size: 14px; }
+  .bn-footer__right { align-items: flex-start; text-align: left; }
+  .bn-footer__mail { font-size: 14px; }
+  .bn-footer__credits { font-size: 12px; margin-top: 6vw; }
+}
+
+/* "Species" solo abre el desplegable: no parece un link */
+.main-navigation .main-menu > .menu-item-has-children > a {
+  cursor: default;
+}
+
+/* ==========================================================
+   MENÚ DEL HEADER (desplegable + página actual)
+   ========================================================== */
+#site-navigation .main-menu {
+  align-items: center;
+  gap: 40px;
+}
+#site-navigation .main-menu > li {
+  position: relative;
+  margin: 0;
+}
+#site-navigation .main-menu a {
+  font-size: 16px;
+  color: #000;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+#site-navigation .main-menu li a:hover {
+  color: #000;
+  opacity: 0.55;
+}
+
+/* Página actual: más marcada (y "Species" si estás en una especie) */
+#site-navigation .main-menu .current-menu-item > a,
+#site-navigation .main-menu .current-menu-parent > a,
+#site-navigation .main-menu .current-menu-ancestor > a {
+  font-weight: 700;
+}
+
+/* "Species" solo abre el desplegable: no parece un link */
+#site-navigation .main-menu > .menu-item-has-children > a {
+  cursor: default;
+}
+
+/* Desplegable (solo en computadora) */
+@media (min-width: 768px) {
+  #site-navigation .main-menu .sub-menu {
+    position: absolute;
+    top: 100%;
+    left: -0.8em;
+    min-width: 9em;
+    margin: 0;
+    padding: 0.9em 0.8em 0.7em;      /* el relleno de arriba evita que se cierre al bajar el mouse */
+    list-style: none;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.45);
+    border-radius: 0.4em;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 100;
+  }
+  #site-navigation .main-menu .menu-item-has-children:hover > .sub-menu,
+  #site-navigation .main-menu .menu-item-has-children:focus-within > .sub-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  #site-navigation .main-menu .sub-menu li { margin: 0; }
+  #site-navigation .main-menu .sub-menu a {
+    display: block;
+    padding: 0.45em 0;
+  }
+}
+
+/* Celular: las opciones se ven siempre, sin puntitos */
+@media (max-width: 767px) {
+  #site-navigation .main-menu .sub-menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  #site-navigation .main-menu .sub-menu a {
+    font-size: 14px;
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #site-navigation .main-menu .sub-menu { transition: none; }
+}
+
+/* ==========================================================
+   MENÚ: acabado minimalista
+   ========================================================== */
+
+/* Subrayado fino animado en los links del menú (en lugar de bajar la opacidad) */
+#site-navigation .main-menu a {
+  display: inline-block;
+  padding: 0.2em 0;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 0.3s ease;
+}
+#site-navigation .main-menu li a:hover {
+  opacity: 1;
+  background-size: 100% 1px;
+}
+
+/* Flechita mínima en "Species" */
+#site-navigation .main-menu > .menu-item-has-children > a::after {
+  content: "";
+  display: inline-block;
+  width: 0.38em;
+  height: 0.38em;
+  margin-left: 0.65em;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-0.2em) rotate(45deg);
+  transition: transform 0.3s ease;
+}
+#site-navigation .main-menu > .menu-item-has-children:hover > a::after,
+#site-navigation .main-menu > .menu-item-has-children:focus-within > a::after {
+  transform: translateY(-0.05em) rotate(225deg);
+}
+
+@media (min-width: 768px) {
+  /* Cajita pegada a la línea del header */
+  #site-navigation .main-menu .sub-menu {
+    top: calc(100% + 20px);
+    left: -1.4em;
+    min-width: 12em;
+    padding: 1.1em 1.4em 1.2em;
+    background: #fff;
+    border: 1px solid #000;
+    border-top: 0;
+    border-radius: 0;
+    transform: translateY(-6px);
+  }
+
+  /* Puente invisible para que no se cierre al bajar el mouse */
+  #site-navigation .main-menu .sub-menu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -24px;
+    height: 24px;
+  }
+
+  #site-navigation .main-menu .sub-menu a {
+    display: inline-block;
+    padding: 0.4em 0;
+    font-size: 14px;
+  }
+  #site-navigation .main-menu .sub-menu li a:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Species: fade de entrada (se repite cada vez que volvés a la sección) */
+.bn-species.is-armed .bn-species__head,
+.bn-species.is-armed .bn-species__item { opacity: 0; }
+
+.bn-species.is-armed.is-visible .bn-species__head {
+  animation: bn-species-fade 0.9s ease-out both;
+}
+.bn-species.is-armed.is-visible .bn-species__item {
+  animation: bn-species-fade 0.9s ease-out both;
+  animation-delay: calc(0.5s + var(--i, 0) * 0.18s);
+}
+.bn-species__item:nth-child(1) { --i: 0; }
+.bn-species__item:nth-child(2) { --i: 1; }
+.bn-species__item:nth-child(3) { --i: 2; }
+
+@keyframes bn-species-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-species.is-armed .bn-species__head,
+  .bn-species.is-armed .bn-species__item { opacity: 1; animation: none; }
+}
+
+/* ==========================================================
+   HERO: blur en el video + grain en una capa aparte
+   ========================================================== */
+
+/* Capa 1: el video, difuminado */
+.bn-hero__video {
+  filter: blur(10px);
+  transform: scale(1.08);          /* evita bordes blancos por el blur */
+}
+
+/* Capa 2: el grain, por encima y sin difuminar */
+.bn-hero__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/grain.svg") repeat;
+  background-size: 220px;
+  mix-blend-mode: soft-light;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ==========================================================
+   MENÚ: peso de letra Light → Regular
+   ========================================================== */
+
+/* Por defecto: Light */
+#site-navigation .main-menu a {
+  font-weight: 300;
+}
+
+/* Hover, foco o clic: Regular (sin subrayado, el cambio de peso es la señal) */
+#site-navigation .main-menu li a:hover,
+#site-navigation .main-menu li a:focus-visible,
+#site-navigation .main-menu li a:active {
+  font-weight: 400;
+  background-size: 0 1px;
+}
+
+/* Página actual: Regular (y "Species" si estás en una especie) */
+#site-navigation .main-menu .current-menu-item > a,
+#site-navigation .main-menu .current-menu-parent > a,
+#site-navigation .main-menu .current-menu-ancestor > a {
+  font-weight: 400;
+}
+
+/* Reserva el ancho de la versión Regular para que el menú no se mueva al hacer hover */
+#site-navigation .main-menu a::before {
+  content: attr(data-text);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 400;
+  pointer-events: none;
+}
+
+/* "Species" tiene flechita: se suma su ancho a la reserva */
+#site-navigation .main-menu > .menu-item-has-children > a::before {
+  padding-right: 1.05em;
+}
