@@ -106,6 +106,14 @@ while (have_rows('page_modules')) : the_row();
       case 'species_viewer':
       get_template_part('template-parts/flex/layout', 'species-viewer'); break;
 
+      case 'visual_resources': get_template_part('template-parts/flex/layout','visual-resources'); break;
+
+      case 'about_intro': get_template_part('template-parts/flex/layout','about-intro'); break;
+
+      case 'about_why':  get_template_part('template-parts/flex/layout', 'about-why'); break;
+
+      case 'about_creator': get_template_part('template-parts/flex/layout', 'about-creator'); break;
+
   }
   
 
@@ -118,8 +126,6 @@ while (have_rows('page_modules')) : the_row();
   }
 
     // Hero y Tile Mosaic van a ancho completo, sin contenedor ni padding
-  if (in_array(get_row_layout(), ['hero_gradient', 'tile_mosaic', 'species', 'swatch_strip', 'species_page_title', 'species_viewer'], true)) {
-    $opts['container'] = 'none';
+if (in_array(get_row_layout(), ['hero_gradient', 'tile_mosaic', 'species', 'swatch_strip', 'species_page_title', 'species_viewer', 'visual_resources', 'about_intro', 'about_why', 'about_creator'], true)) { $opts['container']='none'; $opts['padding_y']='py-0'; }
     $opts['padding_y'] = 'py-0';
-  }
 endwhile;
