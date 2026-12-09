@@ -27,10 +27,9 @@ $img_uri    = get_theme_file_uri('assets/images');
 
   <div class="bn-hero__bottom">
     <div class="bn-hero__brand">
-      <h1 class="bn-hero__title">
-        <img class="bn-hero__wordmark"
-             src="<?php echo esc_url($img_uri . '/logo.svg'); ?>"
-             alt="ByNature">
+           <h1 class="bn-hero__title">
+        <span class="bn-hero__wordmark">ByNature</span>
+      </h1>
       </h1>
       <img class="bn-hero__badge"
            src="<?php echo esc_url($img_uri . '/tinyedition.svg'); ?>"

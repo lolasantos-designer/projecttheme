@@ -1,9 +1,7 @@
 <footer class="bn-footer">
 
   <div class="bn-footer__left">
-    <a class="bn-footer__logo" href="<?php echo esc_url(home_url('/')); ?>">
-      <img src="<?php echo esc_url(get_theme_file_uri('assets/images/logo.svg')); ?>" alt="ByNature">
-    </a>
+    <a class="bn-footer__logo" href="<?php echo esc_url(home_url('/')); ?>">ByNature</a>
 
     <nav class="bn-footer__nav" aria-label="Footer">
       <a href="<?php echo esc_url(home_url('/terrestrial/')); ?>">Terrestrial Species</a>

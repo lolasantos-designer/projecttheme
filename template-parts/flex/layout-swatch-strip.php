@@ -31,7 +31,8 @@ $tgt   = !empty($link['target']) ? $link['target'] : '_self';
             <div class="bn-strip__item<?php echo $light ? ' is-light' : ''; ?>"
                  <?php echo (!$img_id && $hex) ? 'style="background:' . esc_attr($hex) . '"' : ''; ?>>
               <?php if ($img_id) :
-                echo wp_get_attachment_image($img_id, 'large', false, ['class' => 'bn-strip__img', 'loading' => 'lazy', 'alt' => '']);
+                // Sin lazy: en iPhone las imágenes que están fuera de pantalla en una tira que se mueve nunca terminan de cargar
+                echo wp_get_attachment_image($img_id, 'medium_large', false, ['class' => 'bn-strip__img', 'loading' => 'eager', 'decoding' => 'async', 'alt' => '']);
               else : ?>
                 <span class="bn-strip__hex"><?php echo esc_html(strtoupper($hex)); ?></span>
               <?php endif; ?>
@@ -68,15 +69,18 @@ $tgt   = !empty($link['target']) ? $link['target'] : '_self';
       if (!('IntersectionObserver' in window)) return;
       el.classList.add('is-armed');
 
-      // Entra en pantalla: fade y movimiento. Sale: se reinicia.
+      // Entra en pantalla: fade. Sale: se reinicia.
+      // En celular la tira es alta: alcanza con ver el 20 % de ella o el 25 % de la pantalla.
       new IntersectionObserver(function (entries) {
         var e = entries[0];
-        if (e.isIntersecting && e.intersectionRatio >= 0.2) {
+        var enough = e.intersectionRatio >= 0.2 ||
+                     e.intersectionRect.height >= window.innerHeight * 0.25;
+        if (e.isIntersecting && enough) {
           el.classList.add('is-visible');
         } else if (!e.isIntersecting) {
           el.classList.remove('is-visible');
         }
-      }, { threshold: [0, 0.2] }).observe(el);
+      }, { threshold: [0, 0.05, 0.1, 0.2, 0.3, 0.5] }).observe(el);
     })();
   </script>
 </div>

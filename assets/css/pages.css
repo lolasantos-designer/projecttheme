@@ -2461,3 +2461,147 @@ html.bn-lb-open { overflow: hidden; }
   .bn-ac__sticker--2{ left: 66%;   top: 82%; }
   .bn-ac__sticker--3{ left: 72.5%; top: 90.5%; }
 }
+
+/* ===== Accesibilidad: contraste de textos en las páginas de especies ===== */
+.bn-sp__latin,
+.bn-sp__desc,
+.bn-sp__label,
+.bn-sp__tlabel,
+.bn-sp__level,
+.bn-sp__count{
+  color: #1a1a1a !important;
+  opacity: 1 !important;
+}
+.bn-sp__hint{ color: #1a1a1a !important; }
+.bn-sp__btn:not(:disabled){ color: #1a1a1a; }
+
+/* ===== Accesibilidad: botones de la página Species ===== */
+.bn-species__btn{
+  color: #111 !important;
+}
+
+/* ===== Accesibilidad: un solo gris para todo ===== */
+:root{
+  --bn-gray: #3a3a3a;
+}
+
+/* Default: gris oscuro. Hover: negro. */
+.bn-species__btn,
+.bn-strip__chip,
+.bn-vr__index a,
+.bn-sp__btn:not(:disabled){
+  color: var(--bn-gray) !important;
+  transition: color .2s ease, border-color .2s ease;
+}
+.bn-species__btn:hover,
+.bn-strip__chip:hover,
+.bn-vr__index a:hover,
+.bn-sp__btn:not(:disabled):hover,
+a:hover > .bn-species__btn{
+  color: #000 !important;
+  border-color: #000;
+}
+
+/* Títulos de tarjetas y nombre científico: el mismo gris */
+.bn-vr__h2,
+.bn-sp__label,
+.bn-sp__latin{
+  color: var(--bn-gray) !important;
+  opacity: 1 !important;
+}
+
+/* ===== Logo ByNature como texto real ===== */
+.bn-logo,
+.bn-hero__wordmark,
+.bn-footer__logo{
+  font-family: "Oldbook", var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Header */
+.bn-logo{
+  display: inline-block;
+  font-size: 28px;
+  padding: 4px 0;
+}
+
+/* Hero */
+.bn-hero__wordmark{
+  display: inline-block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  font-size: 18vw;
+}
+
+/* Footer */
+.bn-footer__logo{
+  display: inline-block;
+  font-size: 16vw;
+}
+
+@media (min-width: 900px){
+  .bn-logo{ font-size: 34px; }
+  .bn-hero__wordmark{ font-size: 10vw; }
+  .bn-footer__logo{ font-size: 5.3vw; }
+}
+
+/* ===== Menú celular: cerrado = escondido del todo ===== */
+@media (max-width: 767px){
+  #site-navigation .main-menu-container{
+    top: -120vh !important;
+    visibility: hidden !important;
+    transition: top .3s ease-in-out, visibility 0s linear .3s !important;
+  }
+  #site-navigation.is-open .main-menu-container{
+    top: 0 !important;
+    visibility: visible !important;
+    transition: top .3s ease-in-out, visibility 0s !important;
+  }
+}
+
+/* Seguridad: en compu, el botón del menú nunca se muestra */
+@media (min-width: 768px){
+  .menu-toggle{ display: none !important; }
+}
+
+/* ===== Logo del header: más chico ===== */
+.bn-logo{font-size:22px}
+@media (min-width:900px){
+  .bn-logo{font-size:26px}
+}
+
+/* ===== Tiras (colores / texturas): arreglo para celular ===== */
+.bn-strip__track{
+  will-change:auto !important;
+  backface-visibility:hidden;
+  animation-play-state:running !important;
+}
+@keyframes bn-strip-loop{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+.bn-strip__item{flex:0 0 var(--tile-w);min-width:var(--tile-w);max-width:var(--tile-w)}
+.bn-strip__img{background:#eee}
+
+/* ===== Tira de colores: tamaños fijos (celular) ===== */
+.bn-strip__track{width:max-content;display:flex;flex-wrap:nowrap}
+.bn-strip__group{
+  display:flex;flex-wrap:nowrap;gap:0;padding-right:0;
+  flex:0 0 auto;
+  width:calc(var(--n, 10) * (var(--tile-w) + var(--gap)));
+}
+.bn-strip__item{
+  display:block;box-sizing:border-box;
+  flex:0 0 var(--tile-w);
+  width:var(--tile-w);min-width:var(--tile-w);max-width:var(--tile-w);
+  height:calc(var(--tile-w) / 1.31);
+  aspect-ratio:auto;
+  margin:0 var(--gap) 0 0;
+}
