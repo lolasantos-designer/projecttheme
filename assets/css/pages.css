@@ -2605,3 +2605,394 @@ a:hover > .bn-species__btn{
   aspect-ratio:auto;
   margin:0 var(--gap) 0 0;
 }
+
+/* ===== Páginas legales (Legal Notice / Privacy Policy) ===== */
+.bn-legal{
+  padding:8vw 3.6vw 10vw;
+  background:#fff;
+  color:#000;
+  font-family:"Helvetica",Arial,sans-serif;
+}
+.bn-legal__inner{max-width:780px}
+.bn-legal__title{
+  font-family:"Helvetica",Arial,sans-serif;
+  font-weight:700;
+  font-size:clamp(36px,6vw,88px);
+  line-height:1;
+  letter-spacing:-0.02em;
+  margin:0 0 clamp(32px,5vw,72px);
+}
+.bn-legal h2{
+  font-family:"Helvetica",Arial,sans-serif;
+  font-weight:700;
+  font-size:clamp(20px,1.8vw,26px);
+  line-height:1.25;
+  margin:2.2em 0 .6em;
+}
+.bn-legal p,
+.bn-legal li{
+  font-family:"Helvetica",Arial,sans-serif;
+  font-weight:300;
+  font-size:clamp(16px,1.15vw,18px);
+  line-height:1.65;
+  margin:0 0 1em;
+}
+.bn-legal ul{margin:0 0 1em;padding-left:1.2em}
+.bn-legal li{margin-bottom:.3em}
+.bn-legal a{color:#000;font-weight:400;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.bn-legal a:hover{opacity:.55}
+
+/* ===== Páginas legales: subtítulos en Regular ===== */
+.bn-legal h2{
+  font-weight:400;
+  font-size:clamp(22px,2.1vw,32px);
+  line-height:1.2;
+  letter-spacing:-0.01em;
+}
+
+/* ===== Footer: siete links en una línea, sin mayúsculas forzadas ===== */
+.bn-footer__nav{gap:0.8vw 2.6vw}
+.bn-footer__nav a{
+  text-transform:none;
+  font-size:clamp(13px,1.15vw,17px);
+}
+
+/* ===== Páginas legales: mismos márgenes que header y footer en celular ===== */
+@media (max-width:767px){
+  .bn-legal{padding:14vw 6.3vw 16vw}
+}
+
+/* ===== About Intro: degradado azul → rosa → amarillo (como el Home) + blur en "By" ===== */
+.bn-ai__blob{
+  background: linear-gradient(90deg, var(--theme-hero-blue) 0%, var(--theme-hero-pink) 50%, var(--theme-hero-yellow) 100%);
+  filter: blur(14px);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 60%, transparent 100%);
+          mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 60%, transparent 100%);
+}
+.bn-ai__grain{ opacity: .5; }
+
+/* ===== About Intro: degradado desde el vector de Figma ===== */
+.bn-ai__blob{
+  background: url("../images/about-gradient.svg") center / 100% 100% no-repeat;
+  filter: none;
+  height: auto;
+  aspect-ratio: 375 / 154;
+}
+.bn-ai__grain{ display: none; }   /* el vector ya trae su propio grano */
+
+/* ===== About: versiones suaves (sin textura) ===== */
+.bn-ai__blob{
+  aspect-ratio: 322 / 93;
+}
+
+@media (max-width: 899px){
+  .bn-ac__glow{
+    aspect-ratio: 76 / 316;
+  }
+}
+
+/* ===== About Intro: el degradado siempre cae debajo del título ===== */
+.bn-ai__hero{
+  --t: clamp(64px, 8.9vw, 210px);   /* tamaño del título */
+  --bw: 54vw;                       /* ancho del degradado */
+}
+.bn-ai__title{ font-size: var(--t); }
+.bn-ai__blob{
+  position: absolute;
+  left: calc((100% - var(--bw)) / 2);
+  width: var(--bw);
+  height: auto;
+  aspect-ratio: 322 / 93;
+  top: calc(50% + var(--t) * 0.45 - var(--bw) * 0.1444);
+  background: url("../images/about-gradient.svg") center / 100% 100% no-repeat;
+  filter: none;
+}
+@media (max-width: 767px){
+  .bn-ai__hero{ --bw: 92vw; }
+}
+
+/* ===== About Creator: degradado suave (celu y desktop) ===== */
+.bn-ac__glow{
+  right: 0;
+  left: auto;
+  width: auto;
+  aspect-ratio: 76 / 316;
+  background: url("../images/about-creator-glow-mobile.webp") right center / 100% 100% no-repeat;
+  -webkit-mask-image: none;
+          mask-image: none;
+}
+.bn-ac__glow::after{ display: none; }
+
+@media (max-width: 899px){
+  .bn-ac__glow{
+    top: auto;
+    bottom: 0;
+    height: 60%;
+  }
+}
+@media (min-width: 900px){
+  .bn-ac__glow{
+    top: 8%;
+    bottom: auto;
+    height: 84%;
+  }
+}
+
+/* ===== About (mobile): como Figma, con tamaño mínimo 14px ===== */
+@media (max-width: 899px){
+
+  /* --- Why --- */
+  .bn-aw{ position: relative; height: max(167vw, 640px); padding: 0; overflow: hidden; }
+  .bn-aw__inner,
+  .bn-aw__col{ display: contents; }
+
+  .bn-aw__card{
+    position: absolute; left: 5.4%; top: 7.3%; width: 46%;
+    box-sizing: border-box; padding: 0; border: 0; border-radius: 0;
+  }
+  .bn-aw__term{ font-size: clamp(22px, 5.6vw, 30px); }
+  .bn-aw__ety{ font-size: 14px; max-width: 100%; }
+  .bn-aw__def{ font-size: clamp(14px, 3.5vw, 17px); }
+
+  .bn-aw__pic{ position: absolute; left: 63%; top: 9%; width: 50%; rotate: 12deg; }
+
+  .bn-aw__head{
+    position: absolute; left: 0; width: 100%; top: 51.5%; margin: 0;
+    font-size: clamp(22px, 6vw, 30px); text-align: center;
+  }
+  .bn-aw__text{
+    position: absolute; left: 10%; width: 80%; top: 59%;
+    font-size: clamp(14px, 4.2vw, 18px); line-height: 1.5; text-align: center;
+  }
+
+  /* --- Creator --- */
+  .bn-ac{ align-items: center; text-align: center; gap: 0; padding: 16vw 6.3vw 24vw; }
+
+  .bn-ac__title{ order: 1; font-size: 20px; margin: 0 0 9vw; }
+  .bn-ac__who{ order: 2; width: 64%; }
+  .bn-ac__name{ font-size: 14px; margin-top: 3vw; }
+
+  .bn-ac__text{ width: 82%; font-size: clamp(14px, 4.2vw, 18px); line-height: 1.45; }
+  .bn-ac__text--1{ order: 3; margin-top: 8vw; }
+  .bn-ac__text--2{ order: 4; margin-top: 12vw; }
+
+  .bn-ac__sticker{ font-size: 14px; }
+  .bn-ac__sticker--1{ order: 5; align-self: flex-start; margin: 12vw 0 0 3vw; }
+
+  .bn-ac__ctitle{ order: 6; margin: 12vw 0 0; font-size: clamp(16px, 4.6vw, 20px); }
+  .bn-ac__card{
+    order: 7; width: 72%; margin-top: 6vw; box-sizing: border-box;
+    padding: 5vw 6vw; gap: 4vw; text-align: left;
+  }
+  .bn-ac__row{ font-size: 14px; gap: 2.5vw; }
+
+  .bn-ac__sticker--2{ order: 8; align-self: flex-end; margin: 9vw 2vw 0 0; }
+  .bn-ac__sticker--3{ order: 9; align-self: flex-end; margin: 3vw calc(2vw + 83px) 0 0; }
+
+  /* degradado: abajo a la derecha, ENCIMA de los stickers */
+  .bn-ac__glow{
+    top: auto; bottom: 11vw; right: 0;
+    width: 16vw; height: auto; aspect-ratio: 76 / 316;
+    z-index: 3;
+  }
+}
+
+/* ===== About Intro (mobile): como Figma, con tamaño mínimo 14px ===== */
+@media (max-width: 899px){
+
+  /* --- primer pantallazo --- */
+  .bn-ai__hero{
+    display: block; min-height: 0; height: 78vw; padding: 0;
+    --t: 25.7vw; --bw: 92vw;
+  }
+  .bn-ai__label{
+    position: absolute; left: 9.5%; top: 12.3vw; margin: 0;
+    font-size: 22px;
+  }
+  .bn-ai__title{
+    position: absolute; left: 0; right: 0; top: 19vw;
+    font-size: var(--t); text-align: center;
+  }
+  .bn-ai__blob{
+    left: 4%; width: 92%; top: 37vw;
+  }
+
+  /* --- texto, imágenes y stickers --- */
+  .bn-ai__body{ position: relative; height: max(167vw, 620px); padding: 0; }
+
+  .bn-ai__text{
+    position: absolute; left: 19.5%; width: 61%; top: 24.5vw; margin: 0;
+    font-size: clamp(14px, 4.2vw, 18px); line-height: 1.45;
+  }
+  .bn-ai__pic{ position: absolute; margin: 0; }
+  .bn-ai__pic--right{ left: 82%; top: 4vw;  width: 36%; rotate: -6deg; }
+  .bn-ai__pic--left{  left: -24%; top: 60vw; width: 42%; rotate: -12deg; }
+
+  .bn-ai__sticker{ position: absolute; margin: 0; font-size: 14px; }
+  .bn-ai__sticker--left{  left: 8%;  top: 11vw; rotate: -6deg; }
+  .bn-ai__sticker--right{ right: 7%; bottom: 13vw; left: auto; top: auto; rotate: 8deg; }
+}
+
+/* ===== About Intro (mobile): ajuste de título y TinyEdition ===== */
+@media (max-width: 899px){
+  .bn-ai__hero{ --t: 18.8vw; }
+  .bn-ai__title{ top: 20vw; }
+  .bn-ai__blob{ top: 29vw; }
+
+  .bn-ai__body{ height: max(132vw, 520px); }
+  .bn-ai__sticker--right{ bottom: 10vw; }
+}
+
+/* ===== Especies en celular: visor táctil, sin botones ===== */
+.bn-sp__hint-m{ display: none; }
+
+@media (max-width: 767px){
+  .bn-sp__tools{ display: none; }                 /* se va la barra de Zoom / flechas */
+  .bn-sp__stage{ grid-template-columns: minmax(0, 1fr); }
+
+  .bn-sp__carousel{ aspect-ratio: 1 / 1.1; }      /* ventana más alta */
+  .bn-sp__img{
+    width: 94%;
+    max-width: 94%;
+    max-height: 92%;
+  }
+
+  .bn-sp__hint-d{ display: none; }
+  .bn-sp__hint-m{ display: inline; }
+  .bn-sp__hint{ right: 6%; bottom: 3.5%; transform: rotate(-4deg); }
+}
+
+/* Visor de especie y barra de control: siempre la misma altura */
+@media (min-width: 768px){
+  .bn-sp__carousel{
+    align-self: stretch;
+    justify-self: stretch;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ===== Home: TinyEdition siempre abajo a la derecha del título ===== */
+.bn-hero__brand{ width: max-content; }          /* el contenedor mide lo mismo que el título */
+.bn-hero__badge{
+  right: -3%;
+  bottom: auto;
+  top: 90%;
+  width: max(29%, 96px);
+}
+
+/* ===== Home (celular): tarjetas de especies como en Figma ===== */
+@media (max-width: 767px){
+  .bn-species__grid{ padding-inline: 5%; gap: 9.5vw; }
+  .bn-species__item{ gap: 3.6vw; }
+  .bn-species__card{ aspect-ratio: 1.77; }
+  .bn-species__img{ inset: 15% 20%; width: 60%; height: 70%; }
+}
+
+/* ===== Menú de celular: pantalla completa, Helvetica, con "Close ×" ===== */
+.menu-close{ display: none; }
+
+@media (max-width: 767px){
+
+  /* el logo queda por encima de la pantalla del menú */
+  .site-branding{ position: relative; z-index: 101; }
+
+  /* menú abierto = pantalla blanca completa */
+  #site-navigation.is-open{
+    position: fixed; inset: 0;
+    width: 100%; height: 100dvh;
+    z-index: 100;
+    background: #fff;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #site-navigation.is-open .main-menu-container{
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: calc(env(safe-area-inset-top, 0px) + 22vw) 6.3vw 28vw;
+  }
+
+  /* links: alineados a la izquierda, Helvetica Light; la página actual en Regular */
+  #site-navigation .main-menu{ align-items: flex-start; padding-top: 0; }
+  #site-navigation .main-menu > li{ width: 100%; margin: 0 0 .35em; }
+  #site-navigation .main-menu li a{
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 300;
+    color: #000;
+    text-align: left !important;
+    padding: .3em 0 !important;
+  }
+  #site-navigation .main-menu .current-menu-item > a,
+  #site-navigation .main-menu .current-menu-ancestor > a,
+  #site-navigation .main-menu .current-menu-parent > a{ font-weight: 400; }
+
+  /* "Species" es solo un título: sus opciones siempre se ven debajo */
+  #site-navigation .main-menu > .menu-item-has-children > a{ pointer-events: none; }
+  #site-navigation .main-menu > .menu-item-has-children > a::after{ display: none; }
+  #site-navigation .main-menu .sub-menu{ padding: 0 0 .5em; margin: 0; }
+  #site-navigation .main-menu .sub-menu a{
+    font-size: 20px;
+    opacity: .7;
+    padding: .25em 0 !important;
+  }
+
+  /* botón "Close ×" abajo a la derecha */
+  #site-navigation.is-open .menu-close{
+    display: inline-flex;
+    align-items: center;
+    gap: .45em;
+    position: fixed;
+    right: 6.3vw;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 8vw);
+    z-index: 101;
+    padding: .5em 0;
+    border: 0;
+    background: none;
+    color: #000;
+    font: 300 16px "Helvetica Neue", Helvetica, Arial, sans-serif;
+    cursor: pointer;
+    pointer-events: all;
+  }
+  .menu-close span{ font-size: 26px; line-height: 1; font-weight: 200; }
+
+  /* la pantalla de atrás no se mueve mientras el menú está abierto */
+  html.bn-menu-open, html.bn-menu-open body{ overflow: hidden; }
+
+  /* al tocar un link: el menú desaparece al instante (sin animación) */
+  #site-navigation.is-leaving,
+  #site-navigation.is-leaving .main-menu-container,
+  #site-navigation.is-leaving .menu-close{
+    visibility: hidden !important;
+    transition: none !important;
+  }
+}
+
+/* ===== Ajustes: sin botón "Close", About con altura según el texto ===== */
+.menu-close{ display: none !important; }
+
+@media (max-width: 899px){
+  .bn-ai__body{
+    height: auto !important;
+    min-height: max(132vw, 520px);
+    padding-bottom: 30vw !important;
+    overflow: visible;
+  }
+  .bn-ai__text{
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    margin: 24.5vw 0 0 19.5% !important;
+  }
+}
+
+/* ===== About Intro: texto debajo de los stickers, sin solaparse ===== */
+@media (max-width: 899px){
+  .bn-ai__body{
+    padding: 24.5vw 0 30vw !important;
+  }
+  .bn-ai__text{
+    margin: 0 0 0 19.5% !important;
+  }
+}

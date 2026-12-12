@@ -41,8 +41,44 @@
           )
         );
         ?>
+        <!-- Botón "Close ×" (solo se ve en celular con el menú abierto) -->
+        <button type="button" class="menu-close">
+          <?php esc_html_e( 'Close', 'textdomaintomodify' ); ?> <span aria-hidden="true">×</span>
+        </button>
     </nav><!-- #site-navigation -->
+
+    <script>
+      (function () {
+        var nav = document.getElementById('site-navigation');
+        if (!nav) return;
+        var root   = document.documentElement;
+        var toggle = nav.querySelector('.menu-toggle');
+        var close  = nav.querySelector('.menu-close');
+
+        // Botón "Close ×": hace lo mismo que el botón de arriba
+        if (close && toggle) {
+          close.addEventListener('click', function () { toggle.click(); });
+        }
+
+        // Al tocar un link, el menú desaparece al instante (sin esperar a que cargue la otra página)
+        nav.querySelectorAll('.main-menu-container a').forEach(function (a) {
+          a.addEventListener('click', function () { nav.classList.add('is-leaving'); });
+        });
+
+        // Si volvés a la página con el botón "atrás", el menú vuelve cerrado y normal
+        function reset() {
+          nav.classList.remove('is-leaving', 'is-open');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+          root.classList.remove('bn-menu-open');
+        }
+        window.addEventListener('pageshow', reset);
+
+        // Mientras el menú está abierto, la pantalla de atrás no se desplaza
+        new MutationObserver(function () {
+          root.classList.toggle('bn-menu-open', nav.classList.contains('is-open'));
+        }).observe(nav, { attributes: true, attributeFilter: ['class'] });
+      })();
+    </script>
   </header><!-- #masthead -->
 
   <div id="content" class="site-content">
-

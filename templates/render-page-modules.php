@@ -24,6 +24,11 @@ while (have_rows('page_modules')) : the_row();
     $opts['container'] = 'none';
     $opts['padding_y'] = 'py-0';
   }
+  // Las páginas legales también van a ancho completo (el layout trae su propio margen)
+  if (get_row_layout() === 'legal_text') {
+    $opts['container'] = 'none';
+    $opts['padding_y'] = 'py-0';
+  }
   // Öffne Section-Hülle nur, wenn Helper existieren – sonst simple Wrapper
   if (function_exists('section_open')) {
     section_open($opts);
@@ -82,11 +87,11 @@ while (have_rows('page_modules')) : the_row();
     case 'google_map':
       get_template_part('template-parts/flex/layout', 'google-map'); break;
 
-       case 'project_highlight':
+    case 'project_highlight':
       get_template_part('template-parts/flex/layout', 'project-highlight'); break;
-      
-            case 'hero_gradient':
-    get_template_part('template-parts/flex/layout', 'hero-gradient'); break;
+
+    case 'hero_gradient':
+      get_template_part('template-parts/flex/layout', 'hero-gradient'); break;
 
     case 'quote_box':
       get_template_part('template-parts/flex/layout', 'quote-box'); break;
@@ -94,30 +99,35 @@ while (have_rows('page_modules')) : the_row();
     case 'tile_mosaic':
       get_template_part('template-parts/flex/layout', 'tile-mosaic'); break;
 
-     case 'species':
+    case 'species':
       get_template_part('template-parts/flex/layout', 'species'); break;
 
-     case 'swatch_strip':
+    case 'swatch_strip':
       get_template_part('template-parts/flex/layout', 'swatch-strip'); break;
 
-      case 'species_page_title':
+    case 'species_page_title':
       get_template_part('template-parts/flex/layout', 'species-page-title'); break;
-   
-      case 'species_viewer':
+
+    case 'species_viewer':
       get_template_part('template-parts/flex/layout', 'species-viewer'); break;
 
-      case 'visual_resources': get_template_part('template-parts/flex/layout','visual-resources'); break;
+    case 'visual_resources':
+      get_template_part('template-parts/flex/layout', 'visual-resources'); break;
 
-      case 'about_intro': get_template_part('template-parts/flex/layout','about-intro'); break;
+    case 'about_intro':
+      get_template_part('template-parts/flex/layout', 'about-intro'); break;
 
-      case 'about_why':  get_template_part('template-parts/flex/layout', 'about-why'); break;
+    case 'about_why':
+      get_template_part('template-parts/flex/layout', 'about-why'); break;
 
-      case 'about_creator': get_template_part('template-parts/flex/layout', 'about-creator'); break;
+    case 'about_creator':
+      get_template_part('template-parts/flex/layout', 'about-creator'); break;
+
+    case 'legal_text':
+      get_template_part('template-parts/flex/layout', 'legal-text'); break;
 
   }
-  
 
-  
   if (function_exists('section_close')) {
     section_close($opts);
   } else {
@@ -126,6 +136,6 @@ while (have_rows('page_modules')) : the_row();
   }
 
     // Hero y Tile Mosaic van a ancho completo, sin contenedor ni padding
-if (in_array(get_row_layout(), ['hero_gradient', 'tile_mosaic', 'species', 'swatch_strip', 'species_page_title', 'species_viewer', 'visual_resources', 'about_intro', 'about_why', 'about_creator'], true)) { $opts['container']='none'; $opts['padding_y']='py-0'; }
+if (in_array(get_row_layout(), ['hero_gradient', 'tile_mosaic', 'species', 'swatch_strip', 'species_page_title', 'species_viewer', 'visual_resources', 'about_intro', 'about_why', 'about_creator', 'legal_text'], true)) { $opts['container']='none'; $opts['padding_y']='py-0'; }
     $opts['padding_y'] = 'py-0';
 endwhile;

@@ -26,7 +26,9 @@ $st_r  = get_sub_field('ai_sticker_right');
     <div class="bn-ai__grain" aria-hidden="true"></div>
 
     <?php if ($title) : ?>
-      <div class="bn-ai__title" role="heading" aria-level="1" data-fade><?php echo esc_html($title); ?></div>
+      <div class="bn-ai__titlebox" data-fade>
+        <div class="bn-ai__title" role="heading" aria-level="1"><?php echo esc_html($title); ?></div>
+      </div>
     <?php endif; ?>
   </div>
 

@@ -47,7 +47,10 @@ $render_palette = function ($colors, $label, $class) use ($icon_copy) {
           <?php echo wp_get_attachment_image($sp['sp_image'] ?? 0, 'full', false, ['class' => 'bn-sp__img', 'alt' => $sp['sp_name'] ?? '', 'draggable' => 'false']); ?>
         </div>
       <?php endforeach; ?>
-      <?php if (count($specs) > 1) : ?><p class="bn-sp__hint">scroll for more!</p><?php endif; ?>
+      <p class="bn-sp__hint">
+        <?php if (count($specs) > 1) : ?><span class="bn-sp__hint-d">scroll for more!</span><?php endif; ?>
+        <span class="bn-sp__hint-m"><?php echo count($specs) > 1 ? 'swipe for more · pinch to zoom' : 'pinch to zoom'; ?></span>
+      </p>
     </div>
 
     <div class="bn-sp__tools" role="group" aria-label="Viewer controls">
@@ -126,7 +129,7 @@ $render_palette = function ($colors, $label, $class) use ($icon_copy) {
       var carousel = root.querySelector('.bn-sp__carousel');
       var slides = root.querySelectorAll('.bn-sp__slide');
       var panels = root.querySelectorAll('.bn-sp__panel');
-      var hint = root.querySelector('.bn-sp__hint');
+      var hintD = root.querySelector('.bn-sp__hint-d');
       var q = function (n) { return root.querySelector('[data-sp="' + n + '"]'); };
       var prev = q('prev'), next = q('next'), zin = q('zoom-in'), zout = q('zoom-out');
       var level = q('level'), count = q('count');
@@ -176,7 +179,7 @@ $render_palette = function ($colors, $label, $class) use ($icon_copy) {
         prev.disabled = i === 0;
         next.disabled = i === n - 1;
         count.textContent = (i + 1) + ' / ' + n;
-        if (hint) hint.classList.toggle('is-hidden', i === n - 1);
+        if (hintD) hintD.classList.toggle('is-hidden', i === n - 1);
         applyZoom();
       }
       function go(k) {
@@ -199,7 +202,9 @@ $render_palette = function ($colors, $label, $class) use ($icon_copy) {
       });
 
       // Doble clic: acerca / vuelve
+      var lastTouch = 0;
       carousel.addEventListener('dblclick', function (e) {
+        if (Date.now() - lastTouch < 700) return;     // el dedo ya lo resolvió con el doble toque
         if (e.target.closest('.is-next, .is-prev')) return;
         setZoom(z > 1 ? 1 : 2);
       });
@@ -256,6 +261,63 @@ $render_palette = function ($colors, $label, $class) use ($icon_copy) {
         drag = null;
         carousel.classList.remove('is-dragging');
       });
+
+      // Celular: pellizcar con dos dedos = zoom, doble toque = acerca / vuelve
+      var pts = {}, pinch = null, tapT = 0, tapX = 0, tapY = 0, down = null;
+      function twoPts() {
+        var k = Object.keys(pts);
+        return k.length === 2 ? [pts[k[0]], pts[k[1]]] : null;
+      }
+      carousel.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'touch') return;
+        pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        down = { x: e.clientX, y: e.clientY, t: Date.now() };
+        var p = twoPts();
+        if (p) {
+          pinch = { d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y), z: z };
+          drag = null;
+          down = null;
+          carousel.classList.add('is-dragging');
+        }
+      });
+      carousel.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'touch' || !pts[e.pointerId]) return;
+        pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        var p = twoPts();
+        if (pinch && p) {
+          var d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+          setZoom(pinch.z * d / pinch.d);
+        }
+      });
+      function endTouch(e) {
+        if (e.pointerType !== 'touch') return;
+        delete pts[e.pointerId];
+        if (Object.keys(pts).length < 2) pinch = null;
+        if (!Object.keys(pts).length) carousel.classList.remove('is-dragging');
+      }
+      carousel.addEventListener('pointerup', function (e) {
+        if (e.pointerType === 'touch' && down && !pinch) {
+          var moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+          if (moved < 12 && Date.now() - down.t < 300 && !e.target.closest('.is-next, .is-prev')) {
+            var now = Date.now();
+            if (now - tapT < 350 && Math.hypot(e.clientX - tapX, e.clientY - tapY) < 40) {
+              lastTouch = now;
+              setZoom(z > 1 ? 1 : 2);
+              tapT = 0;
+            } else {
+              tapT = now; tapX = e.clientX; tapY = e.clientY;
+            }
+          }
+        }
+        down = null;
+        endTouch(e);
+      });
+      carousel.addEventListener('pointercancel', endTouch);
+      // Que el navegador no haga zoom de página al pellizcar sobre la especie
+      carousel.addEventListener('touchmove', function (e) {
+        if (e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
+      carousel.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 
       // Teclado
       carousel.addEventListener('keydown', function (e) {

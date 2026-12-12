@@ -9,6 +9,8 @@
       <a href="<?php echo esc_url(home_url('/aerial/')); ?>">Aerial Species</a>
       <a href="<?php echo esc_url(home_url('/visual-resources/')); ?>">Visual Resources</a>
       <a href="<?php echo esc_url(home_url('/about/')); ?>">About</a>
+      <a href="<?php echo esc_url(home_url('/imprint/')); ?>">Legal Notice</a>
+      <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy Policy</a>
     </nav>
   </div>
 
@@ -20,10 +22,6 @@
       </svg>
       lolasantosaz@icloud.com
     </a>
-    <p class="bn-footer__credits">
-      All images belong to their respective owners and creators.<br>
-      Credits and copyrights remain with the original authors.
-    </p>
   </div>
 
 </footer>
