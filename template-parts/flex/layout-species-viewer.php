@@ -398,7 +398,9 @@ $render_palette = function ($colors, $label, $class) use ($icon_copy) {
 
         // Clic en el fondo (fuera de la foto) cierra
         lb.querySelector('.bn-lb__viewport').addEventListener('click', function (e) {
-          if (e.target.tagName !== 'IMG') close();
+          if (e.target.tagName !== 'IMG') { close(); return; }
+          var j = Array.prototype.indexOf.call(track.children, e.target.parentNode);
+          if (j > -1 && j !== idx) show(j);          // tocar una de al lado la trae al frente
         });
 
         // Scroll (rueda o trackpad) para pasar de una foto a otra
@@ -432,10 +434,19 @@ $render_palette = function ($colors, $label, $class) use ($icon_copy) {
       function show(k) {
         idx = Math.max(0, Math.min(urls.length - 1, k));
         var imgs = track.querySelectorAll('img');
-        [idx - 1, idx, idx + 1].forEach(function (j) {   // carga la actual y las vecinas
+        [idx - 1, idx, idx + 1].forEach(function (j) {   // la actual y las vecinas: miniatura ya visible, la grande entra al terminar de cargar
           var im = imgs[j];
-          if (im && !im.getAttribute('src')) im.src = im.getAttribute('data-src');
+          if (!im || im.getAttribute('data-ready')) return;
+          im.setAttribute('data-ready', '1');
+          var full = im.getAttribute('data-src');
+          if (!im.getAttribute('src')) { im.src = full; return; }
+          var pre = new Image();
+          pre.onload = function () { im.src = full; };
+          pre.src = full;
         });
+        for (var q = 0; q < track.children.length; q++) {
+          track.children[q].classList.toggle('is-active', q === idx);
+        }
         track.style.transform = 'translateX(' + (-idx * 100) + '%)';
         countEl.textContent = (idx + 1) + ' / ' + urls.length;
         dlEl.href = urls[idx];
@@ -443,15 +454,16 @@ $render_palette = function ($colors, $label, $class) use ($icon_copy) {
         nextBtn.disabled = idx === urls.length - 1;
       }
 
-      function open(list, start) {
+      function open(list, start, thumbs) {
         if (!lb) build();
         urls = list;
         track.innerHTML = '';
-        urls.forEach(function (u) {
+        urls.forEach(function (u, n) {
           var s = document.createElement('div');
           s.className = 'bn-lb__slide';
           var im = document.createElement('img');
           im.alt = ''; im.draggable = false; im.setAttribute('data-src', u);
+          if (thumbs && thumbs[n]) im.src = thumbs[n];
           s.appendChild(im);
           track.appendChild(s);
         });
@@ -476,7 +488,11 @@ $render_palette = function ($colors, $label, $class) use ($icon_copy) {
         if (!b) return;
         var fig = b.closest('.bn-sp__tex');
         var figs = [].slice.call(fig.parentNode.children);
-        open(figs.map(function (f) { return f.getAttribute('data-full'); }), figs.indexOf(fig));
+        open(
+          figs.map(function (f) { return f.getAttribute('data-full'); }),
+          figs.indexOf(fig),
+          figs.map(function (f) { var i = f.querySelector('img'); return i ? (i.currentSrc || i.src) : ''; })
+        );
       });
     })();
   </script>

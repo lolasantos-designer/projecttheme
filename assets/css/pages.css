@@ -2996,3 +2996,47 @@ a:hover > .bn-species__btn{
     margin: 0 0 0 19.5% !important;
   }
 }
+
+/* ===== Visual Resources (tablet/celular): colores en una sola grilla pareja ===== */
+@media (max-width: 900px){
+  #bn-colors{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    column-gap: 0;
+    row-gap: clamp(20px, 4vw, 32px);
+  }
+  #bn-colors .bn-vr__h2{ grid-column: 1 / -1; }
+  #bn-colors .bn-vr__row,
+  #bn-colors .bn-vr__group{ display: contents; }
+  #bn-colors .bn-vr__swatch{ min-width: 0; }
+}
+@media (max-width: 480px){
+  #bn-colors{ grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ===== Visor de fotos: la actual al frente y centrada, las vecinas al costado ===== */
+.bn-lb__track{
+  width: min(50vw, 640px);
+  margin: 0 auto;
+}
+.bn-lb__slide{
+  padding: 0 0 16px;
+  overflow: visible;
+  min-width: 0;
+}
+.bn-lb__slide img{
+  max-width: min(50vw, 820px);
+  transform: scale(.8);
+  opacity: .4;
+  transition: transform .5s cubic-bezier(.22,1,.36,1), opacity .5s ease;
+  cursor: pointer;
+}
+.bn-lb__slide.is-active img{
+  transform: none;
+  opacity: 1;
+  cursor: default;
+}
+@media (max-width: 767px){
+  .bn-lb__track{ width: 64vw; }
+  .bn-lb__slide img{ max-width: 70vw; }
+}
